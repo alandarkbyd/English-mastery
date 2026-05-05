@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day English Mastery Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Fira+Code:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf6ef;
+  --paper2: #f3ede3;
+  --paper3: #ebe2d4;
+  --ink: #1c1409;
+  --ink2: #3a2e1e;
+  --muted: #8a7560;
+  --border: #d8cbb8;
+  --red: #c03020;
+  --red2: #e04030;
+  --green: #1a5c35;
+  --blue: #1a3060;
+  --gold: #9a7010;
+  --orange: #c05010;
+  --surface: #fff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── NEWSPAPER HEADER ── */
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 32px 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.015) 2px,
+    rgba(255,255,255,0.015) 4px
+  );
+}
+
+.masthead-vol {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.masthead-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 8vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+.masthead-title span { color: var(--red2); }
+
+.masthead-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  margin: 16px auto;
+  max-width: 400px;
+}
+
+.masthead-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+}
+
+.masthead-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.ms-item {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.ms-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--red2);
+  line-height: 1;
+}
+
+.ms-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ── REALITY CHECK BANNER ── */
+.reality {
+  background: var(--red);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.reality-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: white;
+  color: var(--red);
+  padding: 3px 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.reality-text {
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* ── WEEK NAV ── */
+.week-nav {
+  background: var(--ink2);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--red);
+}
+.week-nav::-webkit-scrollbar { display: none; }
+
+.week-tab {
+  padding: 14px 24px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  transition: all 0.2s;
+}
+
+.week-tab:hover { color: rgba(255,255,255,0.7); }
+.week-tab.active { color: #fff; border-bottom-color: var(--red2); }
+
+/* ── CONTENT ── */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+}
+
+/* ── WEEK SECTION ── */
+.week-section { display: none; }
+.week-section.active { display: block; animation: fadeIn 0.4s ease both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* WEEK HEADER */
+.week-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.week-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+}
+
+.week-info {}
+
+.week-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.week-tagline {
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.week-focus {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-pill {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* ── DAY CARDS ── */
+.days-grid { display: grid; gap: 16px; margin-bottom: 32px; }
+
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+}
+
+.day-card:hover {
+  box-shadow: 4px 4px 0 var(--border);
+  transform: translateX(-2px);
+}
+
+.day-card.done {
+  opacity: 0.7;
+}
+
+.day-card.done .day-head {
+  background: var(--paper3);
+}
+
+.day-head {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--paper3);
+  background: var(--paper2);
+  cursor: pointer;
+}
+
+.day-check {
+  width: 22px; height: 22px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: transparent;
+}
+
+.day-card.done .day-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.day-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.day-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.day-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.day-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  padding: 2px 8px;
+  border-radius: 1px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tag-sp { background: rgba(192,48,32,0.1); color: var(--red); border: 1px solid rgba(192,48,32,0.2); }
+.tag-wr { background: rgba(26,92,53,0.1); color: var(--green); border: 1px solid rgba(26,92,53,0.2); }
+.tag-vo { background: rgba(154,112,16,0.1); color: var(--gold); border: 1px solid rgba(154,112,16,0.2); }
+.tag-li { background: rgba(26,48,96,0.1); color: var(--blue); border: 1px solid rgba(26,48,96,0.2); }
+
+.day-body {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 560px) {
+  .day-body { grid-template-columns: 1fr; }
+  .week-head { grid-template-columns: 1fr; }
+  .week-number { font-size: 52px; }
+}
+
+.day-block {}
+
+.block-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.block-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.task-list { display: grid; gap: 6px; }
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.task-bullet {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.task-item.primary .task-bullet { background: var(--red); }
+.task-item.primary { color: var(--ink); font-weight: 500; }
+
+.time-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--paper2);
+  border-radius: 2px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.time-row strong { color: var(--ink); }
+
+.time-segment {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.time-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.time-sep { color: var(--border); }
+
+/* ── WEEK CHALLENGE ── */
+.week-challenge {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wc-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 8px;
+}
+
+.wc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wc-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 28px;
+  border-radius: 2px;
+}
+
+.progress-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.prog-skill { margin-bottom: 14px; }
+
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.prog-label { font-weight: 600; }
+.prog-val { font-family: 'Fira Code', monospace; color: var(--muted); }
+
+.prog-track {
+  height: 5px;
+  background: var(--paper3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* ── PULLQUOTE ── */
+.pullquote {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 20px 0;
+  margin: 28px 0;
+  text-align: center;
+}
+
+.pq-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 3vw, 24px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.pq-source {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+/* ── DAILY SUMMARY BOX ── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.sc-icon { font-size: 24px; margin-bottom: 8px; }
+.sc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sc-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* OVERALL TRACKER */
+.overall-progress {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  border-radius: 2px;
+}
+
+.op-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.op-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.op-count {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--red2);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.op-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.op-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--red2));
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.op-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 8px;
+  font-family: 'Fira Code', monospace;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--paper2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-vol">Vol. I · The 30-Day Challenge · Bangladesh Edition</div>
+  <div class="masthead-title">The <span>English</span><br>Mastery Plan</div>
+  <div class="masthead-rule"></div>
+  <div class="masthead-sub">"From Hesitant Learner to Confident Communicator"</div>
+  <div class="masthead-stats">
+    <div class="ms-item"><div class="ms-num">30</div><div class="ms-label">Days</div></div>
+    <div class="ms-item"><div class="ms-num">2h</div><div class="ms-label">Per Day</div></div>
+    <div class="ms-item"><div class="ms-num">4</div><div class="ms-label">Weeks</div></div>
+    <div class="ms-item"><div class="ms-num">∞</div><div class="ms-label">Potential</div></div>
+  </div>
+</div>
+
+<!-- REALITY CHECK -->
+<div class="reality">
+  <div class="reality-label">⚠ Reality Check</div>
+  <div class="reality-text">৩০ দিনে তুমি fluent হবে না — কিন্তু এমন একটা foundation তৈরি হবে যেটা তোমাকে বাকি জীবন এগিয়ে নিয়ে যাবে। Consistency হলো secret। একটা দিনও miss করলে পরের দিন দ্বিগুণ করো।</div>
+</div>
+
+<!-- WEEK NAV -->
+<nav class="week-nav">
+  <div class="week-tab active" onclick="showWeek(1,this)">📰 Overview</div>
+  <div class="week-tab" onclick="showWeek(2,this)">Week 1 · Foundation</div>
+  <div class="week-tab" onclick="showWeek(3,this)">Week 2 · Structure</div>
+  <div class="week-tab" onclick="showWeek(4,this)">Week 3 · Fluency</div>
+  <div class="week-tab" onclick="showWeek(5,this)">Week 4 · Mastery</div>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- WEEK 0: OVERVIEW -->
+<!-- ═══════════════════════════════════════ -->
+<div class="week-section active" id="week-0">
+
+  <!-- Overall Progress -->
+  <div class="overall-progress">
+    <div class="op-label">// তোমার overall progress</div>
+    <div class="op-row">
+      <div class="op-count" id="doneCount">0</div>
+      <div class="op-track"><div class="op-fill" id="overallBar" style="width:0%"></div></div>
+      <div style="font-family:'Fira Code',monospace;font-size:12px;color:rgba(255,255,255,0.4);flex-shrink:0">/ 30 days</div>
+    </div>
+    <div class="op-sub" id="overallSub">শুরু করো — প্রথম দিন complete করো</div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="sc-icon">🗣️</div>
+      <div class="sc-num" style="color:var(--red)">60h</div>
+      <div class="sc-label">Speaking Practice</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-icon">✍️</div>
+      <div class="sc-num" style="color:var(--green)">30+</div>
+      <div class="sc-label">Articles Written</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-icon">📚</div>
+      <div class="sc-num" style="color:var(--gold)">300+</div>
+      <div class="sc-label">New Words</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-icon">🎧</div>
+      <div class="sc-num" style="color:var(--blue)">30h</div>
+      <div class="sc-label">Listening</div>
+    </div>
+  </div>
+
+  <!-- Skill Progress (target) -->
+  <div class="progress-section">
+    <div class="progress-title">৩০ দিন পরে তুমি কোথায় থাকবে</div>
+
+    <div class="prog-skill">
+      <div class="prog-row"><span class="prog-label">Speaking Confidence</span><span class="prog-val">A2 → B1</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:55%;background:var(--red)"></div></div>
+    </div>
+    <div class="prog-skill">
+      <div class="prog-row"><span class="prog-label">Writing Quality</span><span class="prog-val">Beginner → Intermediate</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:60%;background:var(--green)"></div></div>
+    </div>
+    <div class="prog-skill">
+      <div class="prog-row"><span class="prog-label">Vocabulary</span><span class="prog-val">+300 words</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:70%;background:var(--gold)"></div></div>
+    </div>
+    <div class="prog-skill">
+      <div class="prog-row"><span class="prog-label">Grammar Accuracy</span><span class="prog-val">+40% improvement</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:65%;background:var(--blue)"></div></div>
+    </div>
+    <div class="prog-skill">
+      <div class="prog-row"><span class="prog-label">Collocation Mastery</span><span class="prog-val">100+ learned</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:50%;background:var(--orange)"></div></div>
+    </div>
+  </div>
+
+  <!-- 4 Week overview -->
+  <div style="display:grid;gap:14px;margin-bottom:28px;">
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--red);padding:18px;border-radius:2px;">
+      <div style="font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:6px;">Week 1 · Day 1–7</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Foundation — ভিত্তি গড়া</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65;">Bangla তে ভেবে English বলার অভ্যাস ভাঙো। Daily journal শুরু করো। Mirror speaking এবং basic shadowing শুরু। প্রতিদিন ১০টা word + collocation।</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--green);padding:18px;border-radius:2px;">
+      <div style="font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:6px;">Week 2 · Day 8–14</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Structure — কাঠামো শেখা</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65;">PAS এবং AIDA structure দিয়ে structured article লেখা। Hook writing practice। Shadowing intense করো — প্রতিদিন ২০ মিনিট। Transition words use করা শুরু।</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold);padding:18px;border-radius:2px;">
+      <div style="font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Week 3 · Day 15–21</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Fluency — স্বাভাবিক হওয়া</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65;">HelloTalk এ native speaker এর সাথে কথা বলা শুরু। ৫০০ word এর article লেখো। Record করো নিজেকে, review করো। Power words ও advanced vocabulary use করো।</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--blue);padding:18px;border-radius:2px;">
+      <div style="font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:6px;">Week 4 · Day 22–30</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Mastery — বিশেষজ্ঞ হওয়া</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65;">Medium এ প্রথম article publish করো। ৫ মিনিট speaking video record করো। Full article checklist follow করো। নিজের strength এবং weakness identify করো।</div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <div class="pq-text">"The expert in anything was once a beginner who refused to give up."</div>
+    <div class="pq-source">— Helen Hayes</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- WEEK 1 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="week-section" id="week-1">
+
+  <div class="week-head">
+    <div class="week-number">01</div>
+    <div class="week-info">
+      <div class="week-name">Foundation Week<br>ভিত্তি গড়ার সপ্তাহ</div>
+      <div class="week-tagline">"শুরু করাটাই সবচেয়ে কঠিন — এই সপ্তাহে সেটা করো"</div>
+      <div class="week-focus">
+        <span class="focus-pill" style="background:rgba(192,48,32,0.1);color:var(--red);border:1px solid rgba(192,48,32,0.2)">Mirror Speaking</span>
+        <span class="focus-pill" style="background:rgba(26,92,53,0.1);color:var(--green);border:1px solid rgba(26,92,53,0.2)">Journal Writing</span>
+        <span class="focus-pill" style="background:rgba(154,112,16,0.1);color:var(--gold);border:1px solid rgba(154,112,16,0.2)">Vocabulary</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-challenge">
+    <div class="wc-label">// Week 1 Challenge</div>
+    <div class="wc-title">প্রতিদিন নিজেকে ২ মিনিট record করো</div>
+    <div class="wc-desc">Mirror এর সামনে দাঁড়িয়ে যেকোনো topic এ ২ মিনিট English এ বলো। Record করো। শুনো। কোথায় আটকাচ্ছো সেটা note করো। ভুল নিয়ে ভয় পাওয়ার দরকার নেই।</div>
+  </div>
+
+  <div class="days-grid" id="week1-days"></div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- WEEK 2 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="week-section" id="week-2">
+
+  <div class="week-head">
+    <div class="week-number">02</div>
+    <div class="week-info">
+      <div class="week-name">Structure Week<br>কাঠামো শেখার সপ্তাহ</div>
+      <div class="week-tagline">"লেখা ও বলার মধ্যে structure আনো"</div>
+      <div class="week-focus">
+        <span class="focus-pill" style="background:rgba(26,92,53,0.1);color:var(--green);border:1px solid rgba(26,92,53,0.2)">PAS Writing</span>
+        <span class="focus-pill" style="background:rgba(192,48,32,0.1);color:var(--red);border:1px solid rgba(192,48,32,0.2)">Shadowing</span>
+        <span class="focus-pill" style="background:rgba(26,48,96,0.1);color:var(--blue);border:1px solid rgba(26,48,96,0.2)">Hook Writing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-challenge">
+    <div class="wc-label">// Week 2 Challenge</div>
+    <div class="wc-title">একটা TED Talk শুনে summary লেখো</div>
+    <div class="wc-desc">YouTube এ যেকোনো TED Talk দেখো (subtitle on করো)। তারপর ১৫০ word এ English এ summary লেখো। PAS structure follow করো। Grammarly দিয়ে check করো।</div>
+  </div>
+
+  <div class="days-grid" id="week2-days"></div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- WEEK 3 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="week-section" id="week-3">
+
+  <div class="week-head">
+    <div class="week-number">03</div>
+    <div class="week-info">
+      <div class="week-name">Fluency Week<br>স্বাভাবিক হওয়ার সপ্তাহ</div>
+      <div class="week-tagline">"এখন real world এ practice করার সময়"</div>
+      <div class="week-focus">
+        <span class="focus-pill" style="background:rgba(192,48,32,0.1);color:var(--red);border:1px solid rgba(192,48,32,0.2)">Real Conversation</span>
+        <span class="focus-pill" style="background:rgba(26,92,53,0.1);color:var(--green);border:1px solid rgba(26,92,53,0.2)">500-word Article</span>
+        <span class="focus-pill" style="background:rgba(154,112,16,0.1);color:var(--gold);border:1px solid rgba(154,112,16,0.2)">Power Words</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-challenge">
+    <div class="wc-label">// Week 3 Challenge</div>
+    <div class="wc-title">HelloTalk এ একজন native speaker খোঁজো</div>
+    <div class="wc-desc">HelloTalk app এ account খোলো। একজন English speaker কে message করো। ভুল হোক — সমস্যা নেই। তারা correct করে দেবে। প্রতিদিন ১০ মিনিট chat করো।</div>
+  </div>
+
+  <div class="days-grid" id="week3-days"></div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- WEEK 4 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="week-section" id="week-4">
+
+  <div class="week-head">
+    <div class="week-number">04</div>
+    <div class="week-info">
+      <div class="week-name">Mastery Week<br>বিশেষজ্ঞ হওয়ার সপ্তাহ</div>
+      <div class="week-tagline">"৩০ দিনের সব কিছু এই সপ্তাহে দেখাও"</div>
+      <div class="week-focus">
+        <span class="focus-pill" style="background:rgba(26,92,53,0.1);color:var(--green);border:1px solid rgba(26,92,53,0.2)">Publish Article</span>
+        <span class="focus-pill" style="background:rgba(192,48,32,0.1);color:var(--red);border:1px solid rgba(192,48,32,0.2)">5-min Video</span>
+        <span class="focus-pill" style="background:rgba(26,48,96,0.1);color:var(--blue);border:1px solid rgba(26,48,96,0.2)">Self Assess</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-challenge">
+    <div class="wc-label">// Week 4 Final Challenge</div>
+    <div class="wc-title">Medium এ তোমার প্রথম article publish করো</div>
+    <div class="wc-desc">medium.com এ account খোলো। যেকোনো topic এ ৪০০–৫০০ word এর article লেখো। Checklist follow করো। Publish করো। এটাই তোমার ৩০ দিনের সবচেয়ে বড় achievement।</div>
+  </div>
+
+  <div class="days-grid" id="week4-days"></div>
+
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── DAY DATA ──
+const DAYS = [
+  // WEEK 1
+  {
+    day:1, week:1,
+    title:"English Brain চালু করো",
+    tags:['sp','vo'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:15,color:"#9a7010"},{label:"Evening",min:25,color:"#c03020"}],
+    speaking:["Mirror এর সামনে দাঁড়াও, নিজের পরিচয় দাও English এ","Bangla তে না ভেবে সরাসরি বলার চেষ্টা করো","২ মিনিট record করো — আজকের baseline"],
+    writing:["English এ ৫টা sentence লেখো নিজের সম্পর্কে","প্রতিটা sentence Grammarly তে check করো","ভুলগুলো note করো একটা notebook এ"]
+  },
+  {
+    day:2, week:1,
+    title:"Collocation শুরু",
+    tags:['vo','wr'],
+    time:[{label:"Morning",min:20,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["BBC 6 Minute English podcast শোনো","নতুন ৩টা phrase repeat করো ৫ বার করে","আজকের ১০টা word: make/take/do collocations শেখো (Word Deep Diver এ দেখো)"],
+    writing:["Journal: আজকের দিন কেমন গেল — ৭০ word","make/take/do দিয়ে ৫টা sentence লেখো","Ozdic.com এ 'make' search করো, ৩টা নতুন collocation note করো"]
+  },
+  {
+    day:3, week:1,
+    title:"Shadowing শুরু",
+    tags:['sp','li'],
+    time:[{label:"Morning",min:15,color:"#1a3060"},{label:"Noon",min:20,color:"#c03020"},{label:"Evening",min:25,color:"#1a5c35"}],
+    speaking:["TED Talk: Simon Sinek 'Start With Why' দেখো (subtitle on)","প্রথম ৩ মিনিট pause করে exactly copy করো","Speed এ না, accuracy তে focus করো"],
+    writing:["Journal: তোমার English শেখার goal লেখো — ১০০ word","৫টা transition word ব্যবহার করো লেখায়","Read aloud করো — smooth শোনাচ্ছে কিনা দেখো"]
+  },
+  {
+    day:4, week:1,
+    title:"Vocabulary System",
+    tags:['vo','wr'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:25,color:"#1a5c35"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["Anki app install করো — ১০টা collocation card বানাও","Mirror এ বলো: আজকের ১০টা word দিয়ে sentences","আগের দিনের record শোনো — কোথায় improve হয়েছে?"],
+    writing:["Journal: তোমার favorite জায়গা নিয়ে লেখো — ৮০ word","Weak words list থেকে ৫টা replace করো strong words দিয়ে","Hemingway App এ paste করো — Grade check করো"]
+  },
+  {
+    day:5, week:1,
+    title:"Hook Writing",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#c03020"}],
+    speaking:["তোমার নিজের topic এ ৩ মিনিট বলো (record করো)","Filler words practice: 'Well...', 'You know...', 'That's interesting'","Speed কমাও — clearly বলো"],
+    writing:["৬ ধরনের hook এর মধ্যে ২টা দিয়ে paragraph লেখো","Shocking statistic hook: তোমার পছন্দের topic নিয়ে","Story hook: তোমার একটা অভিজ্ঞতা দিয়ে শুরু করো"]
+  },
+  {
+    day:6, week:1,
+    title:"Review & Strengthen",
+    tags:['sp','wr','vo'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:30,color:"#1a5c35"},{label:"Evening",min:15,color:"#c03020"}],
+    speaking:["এই সপ্তাহের সব recordings শোনো","সবচেয়ে ভালো ৩০ সেকেন্ড বেছে নাও","সেই clip টা improve করে আবার record করো"],
+    writing:["এই সপ্তাহের সব journal entries পড়ো","সবচেয়ে ভালো paragraph টা identify করো","সেই paragraph টা rewrite করো — আরো ভালো করো"]
+  },
+  {
+    day:7, week:1,
+    title:"Week 1 Final Test",
+    tags:['sp','wr'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:25,color:"#1a5c35"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["৫ মিনিট speaking: তোমার সপ্তাহ কেমন গেল — no script","Week 1 এ কী শিখলে সেটা English এ বলো","Record করো এবং save করো — progress proof"],
+    writing:["Week 1 Summary article লেখো — ১৫০ word","PAS structure follow করো","Publish করো না — draft হিসেবে রাখো"]
+  },
+
+  // WEEK 2
+  {
+    day:8, week:2,
+    title:"PAS Structure শেখো",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#1a5c35"},{label:"Noon",min:25,color:"#c03020"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["PAS structure দিয়ে ২ মিনিট speaking practice","Problem: English শেখা কঠিন — Agitate — Solution","Shadowing: TED Talk থেকে ৫ মিনিট"],
+    writing:["PAS structure দিয়ে ২০০ word article লেখো","Topic: 'Why Bangladeshi students struggle with English'","Transition words: Furthermore, However, Therefore use করো"]
+  },
+  {
+    day:9, week:2,
+    title:"Active Voice Master",
+    tags:['wr','vo'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:25,color:"#1a5c35"},{label:"Evening",min:20,color:"#c03020"}],
+    speaking:["Mirror: Active voice এ কথা বলো — no passive","'I decided' না 'It was decided by me'","৩ মিনিট record করো — passive voice কতবার বললে count করো"],
+    writing:["Journal: গতকালের দিন active voice এ লেখো","Passive sentences খুঁজে active করো","Grammarly দিয়ে check — passive voice warning গুলো fix করো"]
+  },
+  {
+    day:10, week:2,
+    title:"Emotion Words",
+    tags:['wr','sp','vo'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:25,color:"#c03020"}],
+    speaking:["Power emotion words দিয়ে বলো: devastating, remarkable, alarming","Topic: Climate change in Bangladesh — use emotion words","YouGlish.com এ 'devastating' search করো — native pronunciation শোনো"],
+    writing:["৫টা emotion word দিয়ে ১ paragraph লেখো","Weak words replace করো: good→exceptional, bad→appalling","Word Deep Diver এ 'devastating' analyze করো"]
+  },
+  {
+    day:11, week:2,
+    title:"AIDA Framework",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:25,color:"#1a5c35"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["AIDA দিয়ে speaking practice: তোমার favorite app promote করো","Attention দিয়ে শুরু করো, Action দিয়ে শেষ করো","Record করো — কতটা convincing শোনাচ্ছে?"],
+    writing:["AIDA structure দিয়ে ২৫০ word article লেখো","Topic: 'Why you should start learning English today'","Strong hook + clear call-to-action"]
+  },
+  {
+    day:12, week:2,
+    title:"Collocation Deep Dive",
+    tags:['vo','wr'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:25,color:"#9a7010"}],
+    speaking:["'Heavy' collocations practice: heavy rain, heavy traffic, heavy burden","'Make' vs 'Do' — ১০টা example বলো প্রতিটার","Ozdic.com এ 'take' দেখো — ৫টা নতুন collocation শেখো"],
+    writing:["Anki এ আজকের ১৫টা collocation add করো","এই collocations দিয়ে ১ paragraph লেখো","Ludwig.guru তে check করো — natural কিনা"]
+  },
+  {
+    day:13, week:2,
+    title:"Paragraph Power",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#1a5c35"},{label:"Noon",min:25,color:"#c03020"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["OREO structure দিয়ে opinion speaking: Social media ভালো না খারাপ?","Opinion→Reason→Example→Opinion — time: ৩ মিনিট","Confident tone রাখো — hedging words avoid করো"],
+    writing:["৩টা paragraph লেখো — প্রতিটা আলাদা structure","Paragraph 1: Topic sentence + 3 details + closing","প্রতিটা paragraph read aloud করো"]
+  },
+  {
+    day:14, week:2,
+    title:"Week 2 Final",
+    tags:['sp','wr'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:30,color:"#1a5c35"},{label:"Evening",min:10,color:"#9a7010"}],
+    speaking:["Week 1 recording বনাম এখনকার recording compare করো","Improvement কোথায় হয়েছে identify করো","৫ মিনিট free speaking — no preparation"],
+    writing:["৩০০ word article লেখো — PAS বা AIDA যেকোনোটা","Full article checklist follow করো","Claude কে দিয়ে feedback নাও"]
+  },
+
+  // WEEK 3
+  {
+    day:15, week:3,
+    title:"Real Conversation শুরু",
+    tags:['sp','li'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:20,color:"#1a3060"},{label:"Evening",min:20,color:"#1a5c35"}],
+    speaking:["HelloTalk app install করো, profile বানাও","একজন native English speaker কে message করো","নিজের পরিচয় দাও — ৫টা sentence"],
+    writing:["Journal: আজকে HelloTalk এ কী হলো — ১০০ word","নতুন ৩টা phrase যা conversation এ শিখলে — note করো","এই phrases দিয়ে paragraph লেখো"]
+  },
+  {
+    day:16, week:3,
+    title:"Pronunciation Fix",
+    tags:['sp'],
+    time:[{label:"Morning",min:25,color:"#c03020"},{label:"Noon",min:15,color:"#1a3060"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["Elsa Speak app — pronunciation test দাও","Weakest sounds identify করো (Bangladeshis: V/W, TH, R)","Practice: 'W' sounds — Water, World, Work, Write"],
+    writing:["Pronunciation journal: কোন sounds কঠিন লাগছে","এই sounds এর ৫টা word দিয়ে sentences লেখো","Sentences read aloud করো — record করো"]
+  },
+  {
+    day:17, week:3,
+    title:"500-Word Article",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:15,color:"#9a7010"},{label:"Noon",min:35,color:"#1a5c35"},{label:"Evening",min:10,color:"#c03020"}],
+    speaking:["Article টা outline করো speaking এ — main points বলো","৩ মিনিট speaking: তোমার article এর argument"],
+    writing:["আজকের মূল কাজ: ৫০০ word article লেখো","Topic তুমি বেছে নাও — তোমার interest অনুযায়ী","Structure: Strong hook + 3 body paragraphs + conclusion","Article checklist সব tick করো"]
+  },
+  {
+    day:18, week:3,
+    title:"Listening Mastery",
+    tags:['li','sp'],
+    time:[{label:"Morning",min:20,color:"#1a3060"},{label:"Noon",min:20,color:"#c03020"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["BBC podcast শোনো — note নাও অজানা phrases","সেই phrases দিয়ে conversation এ বলার চেষ্টা করো","HelloTalk এ আজকে voice message পাঠাও"],
+    writing:["Podcast থেকে ৫টা new collocation note করো","এই collocations দিয়ে ১ paragraph লেখো","Ozdic এ check করো — ঠিকঠাক ব্যবহার হয়েছে?"]
+  },
+  {
+    day:19, week:3,
+    title:"Story Writing",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:15,color:"#c03020"},{label:"Noon",min:30,color:"#1a5c35"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["Narrative arc দিয়ে তোমার একটা story বলো","Setup→Conflict→Climax→Resolution — time: ৪ মিনিট","Emotion এবং vivid words use করো"],
+    writing:["Narrative structure দিয়ে ৩০০ word story লেখো","তোমার নিজের জীবনের একটা সত্যিকারের ঘটনা","Hook দিয়ে শুরু করো, lesson দিয়ে শেষ করো"]
+  },
+  {
+    day:20, week:3,
+    title:"Advanced Vocabulary",
+    tags:['vo','wr'],
+    time:[{label:"Morning",min:20,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#1a3060"}],
+    speaking:["Advanced words practice: groundbreaking, pivotal, compelling","এই words দিয়ে ৩ মিনিট speaking","YouGlish এ প্রতিটার pronunciation verify করো"],
+    writing:["এই সপ্তাহে শেখা সব advanced words দিয়ে article লেখো","Thesaurus.com use করো repetitive words replace করতে","Final check: কোনো weak word নেই?"]
+  },
+  {
+    day:21, week:3,
+    title:"Week 3 Final",
+    tags:['sp','wr'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:30,color:"#1a5c35"},{label:"Evening",min:10,color:"#9a7010"}],
+    speaking:["Week 1 recording vs Week 3 recording compare করো","Improvement document করো English এ","HelloTalk এ partner কে তোমার progress বলো"],
+    writing:["৪০০ word article লেখো — তোমার সেরা writing","পুরো checklist follow করো","Claude কে feedback দিতে বলো"]
+  },
+
+  // WEEK 4
+  {
+    day:22, week:4,
+    title:"Publishing Prep",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#1a5c35"},{label:"Noon",min:30,color:"#1a3060"},{label:"Evening",min:10,color:"#9a7010"}],
+    speaking:["Medium platform এ কীভাবে লেখা যায় সেটা explore করো","তোমার publish করার topic ঠিক করো","৩ মিনিট: কেন এই topic choose করলে — বলো"],
+    writing:["Medium account খোলো","First article এর outline বানাও — headline + 5 points","৩টা headline option লেখো — সবচেয়ে compelling টা বেছে নাও"]
+  },
+  {
+    day:23, week:4,
+    title:"Final Article Draft",
+    tags:['wr'],
+    time:[{label:"Morning",min:10,color:"#9a7010"},{label:"Noon",min:40,color:"#1a5c35"},{label:"Evening",min:10,color:"#c03020"}],
+    speaking:["Article টা read aloud করো — অস্বাভাবিক কিছু শুনলে fix করো"],
+    writing:["আজকের মূল কাজ: Full article লেখো — ৫০০ word","Strong hook + structured body + powerful conclusion","সব checklist item tick করো — তারপর Grammarly চালাও","Hemingway App এ Grade 8 বা নিচে নিয়ে আসো"]
+  },
+  {
+    day:24, week:4,
+    title:"Speaking Video",
+    tags:['sp'],
+    time:[{label:"Morning",min:15,color:"#c03020"},{label:"Noon",min:30,color:"#c03020"},{label:"Evening",min:15,color:"#9a7010"}],
+    speaking:["৫ মিনিট speaking video record করো — no script","Topic: তোমার ৩০ দিনের English journey","Confident posture, natural pace, eye contact (camera তে)","৩ বার practice করো আগে, তারপর final record"],
+    writing:["Video র script না, শুধু bullet points লেখো","Key points: শুরু, চ্যালেঞ্জ, শিক্ষা, এগিয়ে যাওয়ার plan"]
+  },
+  {
+    day:25, week:4,
+    title:"Peer Review",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:20,color:"#1a5c35"},{label:"Noon",min:20,color:"#c03020"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["HelloTalk partner কে তোমার article পড়তে দাও","তাদের feedback শোনো English এ","Feedback এর উপর ভিত্তি করে revision করো"],
+    writing:["Article এর পুরনো version বনাম revised version compare করো","কমপক্ষে ৫টা improvement করো","Final polish: প্রতিটা sentence কি দরকারি?"]
+  },
+  {
+    day:26, week:4,
+    title:"Collocation Review",
+    tags:['vo','wr'],
+    time:[{label:"Morning",min:20,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["Anki এর সব cards review করো","কোনটা মনে নেই? সেগুলো বারবার বলো","৩০টা collocation দিয়ে rapid-fire speaking — ১ মিনিটে"],
+    writing:["৩০ দিনে শেখা top ২০টা collocation list করো","প্রতিটা দিয়ে একটা করে sentence লেখো","এই sentences দিয়ে একটা 'collocation showcase' paragraph লেখো"]
+  },
+  {
+    day:27, week:4,
+    title:"Publish Day!",
+    tags:['wr','sp'],
+    time:[{label:"Morning",min:10,color:"#9a7010"},{label:"Noon",min:30,color:"#1a5c35"},{label:"Evening",min:20,color:"#c03020"}],
+    speaking:["Publication এর আগে article টা একবার read aloud করো","Confident feel হচ্ছে? তাহলে publish করো"],
+    writing:["Medium এ article টা publish করো 🎉","Link টা save করো","HelloTalk partner, বন্ধু, পরিবারকে share করো"]
+  },
+  {
+    day:28, week:4,
+    title:"Self Assessment",
+    tags:['sp','wr'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["Day 1 recording vs Day 28 recording compare করো","পার্থক্য কী? English এ বলো","কোথায় এখনো improve করতে হবে — honest assessment"],
+    writing:["৩০ দিনের progress report লেখো — ২০০ word","কী শিখলে, কোথায় struggle করলে, পরের ৩০ দিনের plan","এটা তোমার personal document — সৎ হও"]
+  },
+  {
+    day:29, week:4,
+    title:"Next 30 Days Plan",
+    tags:['sp','wr','vo'],
+    time:[{label:"Morning",min:20,color:"#9a7010"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#c03020"}],
+    speaking:["পরের ৩০ দিনে কী করবে — speaking plan বলো","Toastmasters, iTalki, YouTube channel — কোনটা করবে?","Goal setting: ৩টা specific, measurable goal বলো"],
+    writing:["পরের ৩০ দিনের written plan তৈরি করো","Week by week breakdown — realistic goals","এই plan Medium এ publish করো"]
+  },
+  {
+    day:30, week:4,
+    title:"🎉 Day 30 — Celebration",
+    tags:['sp','wr'],
+    time:[{label:"Morning",min:20,color:"#c03020"},{label:"Noon",min:20,color:"#1a5c35"},{label:"Evening",min:20,color:"#9a7010"}],
+    speaking:["Final ৫ মিনিট speaking: তোমার ৩০ দিনের journey","No script, no notes — just speak from heart","এটা তোমার সেরা recording হওয়া উচিত"],
+    writing:["Final reflection article লেখো — ৪০০ word","Title: 'What 30 Days of English Practice Taught Me'","Publish করো Medium এ — তুমি একজন writer এখন 🎉"]
+  }
+];
+
+const WEEK_COLORS = {
+  1: 'var(--red)',
+  2: 'var(--green)',
+  3: 'var(--gold)',
+  4: 'var(--blue)'
+};
+
+const TAG_LABELS = {
+  sp: { label: 'Speaking', cls: 'tag-sp' },
+  wr: { label: 'Writing', cls: 'tag-wr' },
+  vo: { label: 'Vocab', cls: 'tag-vo' },
+  li: { label: 'Listening', cls: 'tag-li' }
+};
+
+// Load done state
+let done = JSON.parse(localStorage.getItem('eng30done') || '{}');
+
+function saveDone() {
+  localStorage.setItem('eng30done', JSON.stringify(done));
+  updateOverall();
+}
+
+function updateOverall() {
+  const count = Object.values(done).filter(Boolean).length;
+  document.getElementById('doneCount').textContent = count;
+  const pct = Math.round(count / 30 * 100);
+  document.getElementById('overallBar').style.width = pct + '%';
+  const subs = [
+    'শুরু করো — প্রথম দিন complete করো',
+    'দারুণ শুরু! চালিয়ে যাও',
+    'Week 1 এ আছো — foundation তৈরি হচ্ছে',
+    'Week 2 এ আছো — structure শিখছো',
+    'Week 3 এ আছো — fluency আসছে',
+    'Week 4 এ আছো — mastery এর কাছাকাছি!',
+    '🎉 ৩০ দিন complete! তুমি অসাধারণ!'
+  ];
+  const idx = Math.min(Math.floor(count / 5), subs.length - 1);
+  document.getElementById('overallSub').textContent = `${pct}% complete — ${subs[idx]}`;
+}
+
+function buildDays() {
+  [1,2,3,4].forEach(week => {
+    const container = document.getElementById(`week${week}-days`);
+    const weekDays = DAYS.filter(d => d.week === week);
+    const color = WEEK_COLORS[week];
+
+    weekDays.forEach(d => {
+      const isDone = done[d.day] || false;
+
+      const tags = d.tags.map(t => {
+        const info = TAG_LABELS[t];
+        return `<span class="day-tag ${info.cls}">${info.label}</span>`;
+      }).join('');
+
+      const timeRow = d.time.map(t =>
+        `<div class="time-segment"><div class="time-dot" style="background:${t.color}"></div><span>${t.label} ${t.min}min</span></div>`
+      ).join(`<span class="time-sep">·</span>`);
+
+      const speakItems = (d.speaking || []).map((t, i) =>
+        `<div class="task-item ${i===0?'primary':''}"><div class="task-bullet"></div><div>${t}</div></div>`
+      ).join('');
+
+      const writeItems = (d.writing || []).map((t, i) =>
+        `<div class="task-item ${i===0?'primary':''}"><div class="task-bullet"></div><div>${t}</div></div>`
+      ).join('');
+
+      const card = document.createElement('div');
+      card.className = `day-card${isDone ? ' done' : ''}`;
+      card.id = `day-card-${d.day}`;
+      card.innerHTML = `
+        <div class="day-head" onclick="toggleDay(${d.day})">
+          <div class="day-check">${isDone ? '✓' : ''}</div>
+          <div class="day-num">Day ${d.day}</div>
+          <div class="day-title">${d.title}</div>
+          <div class="day-tags">${tags}</div>
+        </div>
+        <div class="day-body">
+          <div class="time-row" style="grid-column:1/-1">${timeRow}</div>
+          <div class="day-block">
+            <div class="block-label">🗣️ Speaking</div>
+            <div class="task-list">${speakItems}</div>
+          </div>
+          <div class="day-block">
+            <div class="block-label">✍️ Writing</div>
+            <div class="task-list">${writeItems}</div>
+          </div>
+        </div>`;
+      container.appendChild(card);
+    });
+  });
+  updateOverall();
+}
+
+function toggleDay(dayNum) {
+  done[dayNum] = !done[dayNum];
+  saveDone();
+  const card = document.getElementById(`day-card-${dayNum}`);
+  card.classList.toggle('done', done[dayNum]);
+  const check = card.querySelector('.day-check');
+  check.textContent = done[dayNum] ? '✓' : '';
+}
+
+function showWeek(num, el) {
+  document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`week-${num-1}`).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildDays();
+</script>
+</body>
+</html>
